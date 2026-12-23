@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramadana in Sudan — Game Landing Page</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font & Festive Display Font (Amiri for subtle cultural warmth) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Tailwind Configuration for Sudanese Ramadan Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            indigoNight: '#0F172A',
+            indigoDeep: '#0B1021',
+            indigoSoft: '#1E2942',
+            desertGold: '#EAB308',
+            desertGoldLight: '#FDE047',
+            terracotta: '#C2593F',
+            terracottaDark: '#9A402A',
+            lanternAmber: '#F59E0B',
+            warmCream: '#FEF3C7',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS Animations for Twinkling Stars, Swaying Lanterns & Ambient Glow -->
+  <style>
+    /* Twinkling stars animation */
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    /* Gentle swaying lanterns animation */
+    @keyframes sway {
+      0%, 100% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(4deg);
+      }
+    }
+
+    @keyframes swaySlow {
+      0%, 100% {
+        transform: rotate(3deg);
+      }
+      50% {
+        transform: rotate(-3deg);
+      }
+    }
+
+    /* Soft floating moon glow */
+    @keyframes floatGlow {
+      0%, 100% {
+        transform: translateY(0px);
+        filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.45));
+      }
+      50% {
+        transform: translateY(-6px);
+        filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.65));
+      }
+    }
+
+    .animate-twinkle {
+      animation: twinkle var(--duration, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .lantern-sway {
+      transform-origin: top center;
+      animation: sway 4.5s ease-in-out infinite;
+    }
+
+    .lantern-sway-slow {
+      transform-origin: top center;
+      animation: swaySlow 5.8s ease-in-out infinite;
+    }
+
+    .moon-float {
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+
+    /* Hero twilight gradient background */
+    .twilight-bg {
+      background: radial-gradient(circle at 75% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(194, 89, 63, 0.22) 0%, transparent 50%),
+                  linear-gradient(180deg, #0B1021 0%, #151E38 55%, #1F223D 100%);
+    }
+
+    /* Warm card glow on hover */
+    .feature-card:hover {
+      box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.28);
+    }
+
+    /* Subtle geometric pattern divider */
+    .sudanese-border {
+      background-image: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.45), rgba(194, 89, 63, 0.65), rgba(234, 179, 8, 0.45), transparent);
+      height: 2px;
+    }
+
+    /* Modal fade-in */
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-indigoDeep text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-lanternAmber selection:text-indigoDeep">
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-indigoDeep/80 backdrop-blur-md border-b border-desertGold/15 transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Game Logo / Title -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-desertGold to-terracotta flex items-center justify-center shadow-lg shadow-lanternAmber/25 group-hover:scale-105 transition-transform">
+          <!-- Crescent SVG Icon -->
+          <svg class="w-6 h-6 text-indigoDeep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+          </svg>
+        </div>
+        <span class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-warmCream group-hover:text-desertGoldLight transition-colors">
+          Ramadana in Sudan
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-sm font-medium text-slate-200 hover:text-desertGoldLight transition-colors">About</a>
+        <a href="#features" class="text-sm font-medium text-slate-200 hover:text-desertGoldLight transition-colors">Features</a>
+        <a href="#play" class="text-sm font-medium text-slate-200 hover:text-desertGoldLight transition-colors">Play</a>
+        <button
+          onclick="openPlayModal()"
+          class="px-5 py-2.5 rounded-full bg-gradient-to-r from-lanternAmber to-terracotta text-indigoDeep font-semibold text-sm shadow-lg shadow-lanternAmber/25 hover:from-desertGoldLight hover:to-lanternAmber hover:-translate-y-0.5 transition-all cursor-pointer"
+        >
+          Play Now
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg text-warmCream hover:bg-indigoSoft transition-colors"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path id="menuIconPath" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-indigoNight/95 backdrop-blur-lg border-b border-desertGold/20 px-6 py-4 space-y-3">
+      <a href="#about" class="block py-2 text-slate-200 hover:text-desertGoldLight font-medium">About</a>
+      <a href="#features" class="block py-2 text-slate-200 hover:text-desertGoldLight font-medium">Features</a>
+      <a href="#play" class="block py-2 text-slate-200 hover:text-desertGoldLight font-medium">Play</a>
+      <button
+        onclick="openPlayModal()"
+        class="w-full mt-2 py-3 rounded-full bg-gradient-to-r from-lanternAmber to-terracotta text-indigoDeep font-semibold shadow-md"
+      >
+        Play Now
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="hero" class="relative twilight-bg min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+    <!-- Starry Sky Container (Populated dynamically via JS for crisp twinkling stars) -->
+    <div id="starfield" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+    <!-- Hanging Ramadan Lanterns (Fanoos) - Left Side -->
+    <div class="hidden sm:block absolute top-16 left-6 md:left-16 lg:left-24 pointer-events-none lantern-sway" aria-hidden="true">
+      <svg width="68" height="220" viewBox="0 0 68 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Hanging Cord -->
+        <line x1="34" y1="0" x2="34" y2="112" stroke="#EAB308" stroke-width="2" stroke-opacity="0.7"/>
+        <!-- Top Ring -->
+        <circle cx="34" cy="116" r="5" stroke="#EAB308" stroke-width="2"/>
+        <!-- Lantern Dome -->
+        <path d="M18 140C18 128 25 122 34 122C43 122 50 128 50 140H18Z" fill="#C2593F" stroke="#FDE047" stroke-width="1.5"/>
+        <!-- Lantern Body with Amber Glow -->
+        <rect x="16" y="140" width="36" height="44" rx="4" fill="url(#lanternGlow1)" stroke="#EAB308" stroke-width="2"/>
+        <!-- Decorative Lattice Lines -->
+        <line x1="28" y1="140" x2="28" y2="184" stroke="#9A402A" stroke-width="1.5"/>
+        <line x1="40" y1="140" x2="40" y2="184" stroke="#9A402A" stroke-width="1.5"/>
+        <line x1="16" y1="162" x2="52" y2="162" stroke="#9A402A" stroke-width="1.5"/>
+        <!-- Lantern Base -->
+        <path d="M22 184H46L41 196H27L22 184Z" fill="#C2593F" stroke="#FDE047" stroke-width="1.5"/>
+        <!-- Bottom Tassel -->
+        <line x1="34" y1="196" x2="34" y2="212" stroke="#EAB308" stroke-width="2"/>
+        <circle cx="34" cy="214" r="3" fill="#FDE047"/>
+        <defs>
+          <radialGradient id="lanternGlow1" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#FEF3C7"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#C2593F"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Hanging Lantern - Right Side -->
+    <div class="hidden sm:block absolute top-16 right-8 md:right-20 lg:right-28 pointer-events-none lantern-sway-slow" aria-hidden="true">
+      <svg width="56" height="175" viewBox="0 0 68 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="34" y1="0" x2="34" y2="112" stroke="#EAB308" stroke-width="2" stroke-opacity="0.65"/>
+        <circle cx="34" cy="116" r="5" stroke="#EAB308" stroke-width="2"/>
+        <path d="M18 140C18 128 25 122 34 122C43 122 50 128 50 140H18Z" fill="#9A402A" stroke="#EAB308" stroke-width="1.5"/>
+        <rect x="16" y="140" width="36" height="44" rx="4" fill="url(#lanternGlow2)" stroke="#FDE047" stroke-width="2"/>
+        <line x1="34" y1="140" x2="34" y2="184" stroke="#9A402A" stroke-width="1.5"/>
+        <path d="M22 184H46L41 196H27L22 184Z" fill="#9A402A" stroke="#EAB308" stroke-width="1.5"/>
+        <line x1="34" y1="196" x2="34" y2="210" stroke="#EAB308" stroke-width="2"/>
+        <circle cx="34" cy="212" r="3" fill="#FDE047"/>
+        <defs>
+          <radialGradient id="lanternGlow2" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#FEF3C7"/>
+            <stop offset="60%" stop-color="#EAB308"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Stylized Crescent Moon -->
+    <div class="absolute top-28 right-6 sm:right-1/4 lg:right-32 opacity-90 pointer-events-none moon-float" aria-hidden="true">
+      <svg class="w-24 h-24 sm:w-32 sm:h-32 md:w-36 md:h-36 text-desertGoldLight" viewBox="0 0 120 120" fill="none">
+        <path
+          d="M78.5 14C55.5 14 36.8 32.7 36.8 55.7C36.8 78.7 55.5 97.4 78.5 97.4C86.2 97.4 93.4 95.3 99.6 91.6C91.2 103.9 77.1 112 61.1 112C35.3 112 14.4 91.1 14.4 65.3C14.4 39.5 35.3 18.6 61.1 18.6C67.3 18.6 73.1 19.8 78.5 22C78.5 19.2 78.5 16.5 78.5 14Z"
+          fill="url(#moonGradient)"
+        />
+        <defs>
+          <linearGradient id="moonGradient" x1="14" y1="14" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FEF3C7"/>
+            <stop offset="0.55" stop-color="#FDE047"/>
+            <stop offset="1" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <!-- Subtle Festive Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta/25 border border-lanternAmber/40 text-warmCream text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-desertGoldLight animate-pulse"></span>
+        A Cozy Cultural Adventure
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight text-warmCream drop-shadow-md">
+        Experience the Spirit of
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-desertGoldLight via-lanternAmber to-terracotta mt-1">
+          Ramadan in Sudan
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+        Explore Khartoum's lively twilight streets, share a generous communal iftar along the Nile, and celebrate timeless community traditions filled with warmth and lantern light.
+      </p>
+
+      <!-- Call-to-Action Buttons -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          onclick="openPlayModal()"
+          class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-desertGold to-terracotta text-indigoDeep font-bold text-lg shadow-xl shadow-lanternAmber/30 hover:from-desertGoldLight hover:to-lanternAmber hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          Play Now
+        </button>
+        <a
+          href="#about"
+          class="w-full sm:w-auto px-8 py-4 rounded-full border border-desertGold/45 bg-indigoSoft/40 hover:bg-indigoSoft/80 text-warmCream font-semibold text-lg backdrop-blur-sm transition-all"
+        >
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Desert Silhouette Wave -->
+    <div class="absolute bottom-0 left-0 right-0 pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 sm:h-20">
+        <path d="M0 40C240 85 480 10 720 45C960 80 1200 15 1440 50V90H0V40Z" fill="#0B1021"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Decorative Divider -->
+  <div class="sudanese-border w-full"></div>
+
+  <!-- 3. ABOUT THE GAME SECTION -->
+  <section id="about" class="py-20 sm:py-28 bg-indigoDeep relative">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Story Text -->
+        <div>
+          <span class="text-lanternAmber font-semibold uppercase tracking-widest text-xs sm:text-sm">
+            About the Game
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-warmCream mt-3 leading-tight">
+            Warm Nights, Shared Trays & Timeless Hospitality
+          </h2>
+          <p class="mt-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+            In <strong class="text-desertGoldLight">Ramadana in Sudan</strong>, you step into the vibrant heart of a Sudanese neighborhood as the sun dips below the horizon and the call to Maghrib echoes across the evening breeze.
+          </p>
+          <p class="mt-4 text-slate-300 leading-relaxed text-base sm:text-lg">
+            Help your family lay out the beloved communal iftar tray (<em class="text-warmCream">siniya</em>), pour chilled glasses of spiced <em class="text-warmCream">hilu-mur</em>, hang glowing lanterns along the doorway, and welcome neighbors and travelers to break their fast together.
+          </p>
+
+          <!-- Cultural Highlights Pills -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-indigoSoft/60 border border-desertGold/15">
+              <span class="text-2xl">🍲</span>
+              <div>
+                <h3 class="font-semibold text-warmCream">Communal Siniya</h3>
+                <p class="text-sm text-slate-300 mt-0.5">Bring neighbors together around one shared tray.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-indigoSoft/60 border border-desertGold/15">
+              <span class="text-2xl">🥤</span>
+              <div>
+                <h3 class="font-semibold text-warmCream">Chilled Hilu-Mur</h3>
+                <p class="text-sm text-slate-300 mt-0.5">Brew Sudan's iconic spiced Ramadan drink.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-indigoSoft/60 border border-desertGold/15">
+              <span class="text-2xl">🏮</span>
+              <div>
+                <h3 class="font-semibold text-warmCream">Glowing Lanterns</h3>
+                <p class="text-sm text-slate-300 mt-0.5">Light up streets and courtyards with amber fanoos.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-indigoSoft/60 border border-desertGold/15">
+              <span class="text-2xl">☕</span>
+              <div>
+                <h3 class="font-semibold text-warmCream">Evening Gatherings</h3>
+                <p class="text-sm text-slate-300 mt-0.5">Share stories, tea, and laughter under the stars.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card (Illustrated CSS/SVG Showcase) -->
+        <div class="relative">
+          <div class="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-indigoSoft via-indigoNight to-terracottaDark/40 border border-desertGold/25 shadow-2xl relative overflow-hidden">
+            <!-- Soft background glow -->
+            <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-lanternAmber/20 blur-3xl"></div>
+            <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-terracotta/25 blur-3xl"></div>
+
+            <div class="relative z-10 text-center space-y-6">
+              <!-- Siniya / Ramadan Moon Emblem -->
+              <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-tr from-terracotta via-lanternAmber to-desertGoldLight p-1 shadow-lg shadow-lanternAmber/30">
+                <div class="w-full h-full rounded-full bg-indigoDeep flex items-center justify-center text-5xl">
+                  🌙
+                </div>
+              </div>
+              <h3 class="font-display text-3xl text-warmCream font-bold">
+                "Ramadan Kareem!"
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base max-w-sm mx-auto leading-relaxed">
+                Every evening brings new quests, friendly neighbors, and joyful moments celebrating the generosity of Sudan.
+              </p>
+              <div class="pt-2 flex items-center justify-center gap-6 text-desertGoldLight font-semibold text-sm">
+                <span class="flex items-center gap-1.5">✨ Cozy Gameplay</span>
+                <span class="flex items-center gap-1.5">🎶 Warm Atmosphere</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KEY FEATURES GRID -->
+  <section id="features" class="py-20 sm:py-28 bg-indigoNight relative">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-lanternAmber font-semibold uppercase tracking-widest text-xs sm:text-sm">
+          Key Features
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-warmCream mt-3">
+          What Awaits You in Khartoum
+        </h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Discover heartwarming activities crafted to capture the joy and spirit of Ramadan nights.
+        </p>
+      </div>
+
+      <!-- 3-Column Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature Card 1 -->
+        <div class="feature-card group rounded-3xl p-8 bg-indigoDeep border border-desertGold/15 hover:border-lanternAmber/55 hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-desertGold/20 to-terracotta/30 border border-desertGold/30 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+            🏘️
+          </div>
+          <h3 class="font-display text-2xl font-bold text-warmCream mb-3">
+            Explore Vibrant Neighborhoods
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Stroll through glowing streets, visit bustling twilight markets, and hang lanterns with neighbors as the evening comes alive.
+          </p>
+        </div>
+
+        <!-- Feature Card 2 -->
+        <div class="feature-card group rounded-3xl p-8 bg-indigoDeep border border-desertGold/15 hover:border-lanternAmber/55 hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-lanternAmber/25 to-terracotta/35 border border-lanternAmber/35 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+            🍽️
+          </div>
+          <h3 class="font-display text-2xl font-bold text-warmCream mb-3">
+            Prepare Traditional Sudanese Meals
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Gather ingredients to serve classic Ramadan dishes, sweet dates, spiced <em class="text-warmCream">hilu-mur</em>, and hearty stews on your family tray.
+          </p>
+        </div>
+
+        <!-- Feature Card 3 -->
+        <div class="feature-card group rounded-3xl p-8 bg-indigoDeep border border-desertGold/15 hover:border-lanternAmber/55 hover:-translate-y-2 transition-all duration-300">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-terracotta/30 to-desertGold/25 border border-terracotta/45 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+            🤝
+          </div>
+          <h3 class="font-display text-2xl font-bold text-warmCream mb-3">
+            Celebrate with Family & Friends
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Complete kindness quests, welcome guests to your open courtyard, and enjoy warm late-night conversations under the crescent moon.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY / CALL-TO-ACTION SECTION -->
+  <section id="play" class="py-20 sm:py-24 bg-gradient-to-b from-indigoDeep to-indigoNight relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <div class="rounded-3xl p-10 sm:p-14 bg-gradient-to-br from-terracottaDark/45 via-indigoSoft/85 to-indigoDeep border border-desertGold/30 shadow-2xl">
+        <span class="text-4xl block mb-4">🏮</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-warmCream">
+          Ready to Join the Gathering?
+        </h2>
+        <p class="mt-4 text-slate-200 text-base sm:text-lg max-w-xl mx-auto">
+          The lanterns are lit and the table is set. Step into <strong class="text-desertGoldLight">Ramadana in Sudan</strong> and begin your twilight journey.
+        </p>
+        <button
+          onclick="openPlayModal()"
+          class="mt-8 px-10 py-4 rounded-full bg-gradient-to-r from-desertGold to-terracotta text-indigoDeep font-bold text-lg shadow-xl shadow-lanternAmber/30 hover:from-desertGoldLight hover:to-lanternAmber hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          Play Now
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decorative Divider -->
+  <div class="sudanese-border w-full"></div>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-indigoDeep py-10">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xl">🌙</span>
+        <span class="font-display text-xl font-bold text-warmCream">Ramadana in Sudan</span>
+      </div>
+      <p class="text-sm text-slate-400">
+        &copy; <span id="currentYear">2026</span> Ramadana in Sudan. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- FRIENDLY "PLAY NOW" MODAL -->
+  <div
+    id="playModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-indigoDeep/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-animate relative w-full max-w-md rounded-3xl bg-indigoNight border border-desertGold/35 p-8 shadow-2xl text-center">
+      <!-- Close Button -->
+      <button
+        onclick="closePlayModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-indigoSoft text-slate-300 hover:text-warmCream hover:bg-terracotta/50 flex items-center justify-center transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-desertGold to-terracotta flex items-center justify-center text-3xl mb-4 shadow-lg shadow-lanternAmber/25">
+        ✨
+      </div>
+      <h3 id="modalTitle" class="font-display text-3xl font-bold text-warmCream">
+        Ahlan wa Sahlan!
+      </h3>
+      <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+        The playable demo of <strong class="text-desertGoldLight">Ramadana in Sudan</strong> is warming up for launch! Grab a cup of hilu-mur and check back soon to step into Khartoum's glowing streets.
+      </p>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+          onclick="closePlayModal()"
+          class="px-7 py-3 rounded-full bg-gradient-to-r from-lanternAmber to-terracotta text-indigoDeep font-semibold hover:from-desertGoldLight hover:to-lanternAmber transition-all cursor-pointer"
+        >
+          Sounds Good!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Generate twinkling stars inside the hero starfield
+    function generateStars() {
+      const starfield = document.getElementById('starfield');
+      if (!starfield) return;
+
+      const starCount = 65;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('span');
+        const size = Math.random() * 2.5 + 1;
+        const left = Math.random() * 100;
+        const top = Math.random() * 78;
+        const duration = (Math.random() * 3 + 2.2).toFixed(2);
+        const delay = (Math.random() * 4).toFixed(2);
+
+        star.className = 'absolute rounded-full bg-warmCream animate-twinkle';
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${left}%`;
+        star.style.top = `${top}%`;
+        star.style.setProperty('--duration', `${duration}s`);
+        star.style.setProperty('--delay', `${delay}s`);
+
+        if (Math.random() > 0.7) {
+          star.style.boxShadow = '0 0 8px rgba(253, 224, 71, 0.85)';
+        }
+
+        starfield.appendChild(star);
+      }
+    }
+
+    // Mobile navigation toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Play Modal Controls
+    const playModal = document.getElementById('playModal');
+
+    function openPlayModal() {
+      mobileMenu.classList.add('hidden');
+      playModal.classList.remove('hidden');
+    }
+
+    function closePlayModal() {
+      playModal.classList.add('hidden');
+    }
+
+    // Close modal when clicking outside the dialog card
+    playModal.addEventListener('click', (event) => {
+      if (event.target === playModal) {
+        closePlayModal();
+      }
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !playModal.classList.contains('hidden')) {
+        closePlayModal();
+      }
+    });
+
+    // Initialize stars on load
+    window.addEventListener('DOMContentLoaded', generateStars);
+  </script>
+</body>
+</html>
